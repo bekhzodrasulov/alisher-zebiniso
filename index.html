@@ -3,114 +3,174 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Alisher va Zebiniso</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <title>Alisher &amp; Zebiniso</title>
     <link rel="stylesheet" href="style.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Montserrat:wght@300;400;500&display=swap"
-        rel="stylesheet">
 </head>
 
 <body>
 
-    <div class="main-wrapper">
-        <div class="grid-container">
-
-            <div class="column">
-
-                <div class="card dark-card fade-in">
-                    <!-- <div class="photo-container">
-                        <img src="elbek.jpg" alt="Polina & Mark" class="main-photo">
-                        <div class="photo-overlay-text">Wedding Day</div>
-                    </div> -->
-
-                    <h1 class="main-names">Alisher <span>&</span> Zebiniso</h1>
-                    <div class="wedding-date-top">27/08/26</div>
-
-                    <div class="welcome-text">
-                        <h3>Hurmatli aziz mehmonimiz!</h3>
-                        <p>Sizni farzandimizning "NIKOX" to'yi munosabati bilan, baxtimizga sherik bo'lishingizni istab
-                            shodiyonamizga taklif etamiz!
-                        </p>
-                    </div>
-
-                    <div class="month-title">Avgust</div>
-                    <table class="calendar-line">
-                        <thead>
-                            <tr>
-                                <th>Du</th>
-                                <th>Sh</th>
-                                <th>Ch</th>
-                                <th>Pa</th>
-                                <th>Ju</th>
-                                <th>Sh</th>
-                                <th>Ya</th>
-                            </tr>
-                        </thead>
-
-                        <tbody>
-                            <tr>
-                                <td>24</td>
-                                <td>25</td>
-                                <td>26</td>
-                                <td class="marked-day">27</td>
-                                <td>28</td>
-                                <td>29</td>
-                                <td>30</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-
-                <div class="card light-card fade-in">
-                    <h2 class="script-title">Sizni</h2>
-
-                    <div class="program-timeline">
-                        <div class="timeline-row">
-                            <div class="time">07:00</div>
-                            <div class="details">
-                                <h4>Amri-Ma'ruf</h4>
-                            </div>
-                        </div>
-                        <div class="timeline-row">
-                            <div class="time">11:00</div>
-                            <div class="details">
-                                <h4>Ayolar uchun valimaga</h4>
-                            </div>
-                        </div>
-                    </div>
-                    <h3 class="script-title">Lutfan taklif e'tamiz!</h2>
-                </div>
-
-                <div class="column">
-
-                    <div class="card dark-card fade-in pb">
-                        <h2 class="script-title section-accent">Manzil:</h2>
-                        <div class="location-info">
-                            <p class="gold-text">Quvasoy shahar</p>
-                            <p>"Do'stlik" to'yxonasi, Alisher Navoiy ko'chasi, 157</p>
-                        </div>
-                        <a class="btn" href="https://yandex.uz/maps/-/CTbL48Ju">Kartadan ko'rish</a>
-                    </div>
-
-                </div>
-
-                <div class="column">
-
-                    <div class="card footer-card fade-in">
-                        <div class="footer-content">
-                            <div class="with-love">Hurmat va e'xtirom ila <b>Ashuraliyevlar</b> oyilasi!</div>
-                        </div>
-                    </div>
-
-                </div>
-
+    <div id="gate">
+        <div class="envelope-wrap" onclick="openInvite()">
+            <div class="envelope" id="envelopeEl">
+                <div class="env-body"></div>
+                <div class="env-shadow-l"></div>
+                <div class="env-shadow-r"></div>
+                <div class="env-flap"></div>
+                <div class="seal">A&amp;Z</div>
             </div>
+            <div class="gate-title">Taklifnoma</div>
+            <div class="gate-hint">Ochish uchun ustiga bosing</div>
         </div>
+    </div>
 
-        <script src="script.js"></script>
+    <main id="invite">
+
+        <section class="hero animate from-right">
+            <!-- <div class="photo-frame">
+                <img src="img1.JPG" alt="Сергей и Мария">
+            </div> -->
+            <h1>Alisher &amp; Zebiniso</h1>
+            <div class="date">27 avgust 2026</div>
+        </section>
+
+        <section class="intro animate from-top">
+            <div class="divider">❦</div>
+            <h2>Hurmatli mehmon!</h2>
+            <p>Sizni hayotimizning <br> eng go'zal va baxtli onlarida <br> baxtimizga sherik bo'lishinigizni istab <br>
+                shodiyonamizga
+                taklif
+                etamiz!</p>
+        </section>
+
+
+
+        <section class="timeline animate from-right" id="program">
+            <div class="divider"></div>
+
+            <div class="month-title">Avgust</div>
+            <table class="calendar">
+                <thead>
+                    <tr>
+                        <th>Du</th>
+                        <th>Se</th>
+                        <th>Cho</th>
+                        <th>Pa</th>
+                        <th>Ju</th>
+                        <th>Sha</th>
+                        <th>Ya</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td>1</td>
+                        <td>2</td>
+                    </tr>
+
+                    <tr>
+                        <td>3</td>
+                        <td>4</td>
+                        <td>5</td>
+                        <td>6</td>
+                        <td>7</td>
+                        <td>8</td>
+                        <td>9</td>
+                    </tr>
+
+                    <tr>
+                        <td>10</td>
+                        <td>11</td>
+                        <td>12</td>
+                        <td>13</td>
+                        <td>14</td>
+                        <td>15</td>
+                        <td>16</td>
+                    </tr>
+
+                    <tr>
+                        <td>17</td>
+                        <td>18</td>
+                        <td>19</td>
+                        <td>20</td>
+                        <td>21</td>
+                        <td>22</td>
+                        <td>23</td>
+                    </tr>
+
+                    <tr>
+                        <td>24</td>
+                        <td>25</td>
+                        <td>26</td>
+                        <td class="selected">27</td>
+                        <td>28</td>
+                        <td>29</td>
+                        <td>30</td>
+                    </tr>
+                    <tr>
+                        <td>31</td>
+                    </tr>
+                </tbody>
+            </table>
+            <div class="t-item animate from-bottom">
+                <div class="t-label">Sizni</div>
+                <br>
+                <div class="t-time">07:00 - «Amri-Ma'ruf»</div>
+                <br>
+                <div class="t-time">11:00 - Ayolar uchun «Valimaga»</div>
+                <br>
+                <div class="t-label">Lutfan taklif e'tamiz!</div>
+            </div>
+        </section>
+
+        <section class="countdown-wrap animate from-top" id="countdown">
+            <div class="cd-grid">
+                <div class="cd-box">
+                    <div class="cd-num" id="cd-days">--</div>
+                    <div class="cd-label">kun</div>
+                </div>
+                <div class="cd-box">
+                    <div class="cd-num" id="cd-hours">--</div>
+                    <div class="cd-label">soat</div>
+                </div>
+                <div class="cd-box">
+                    <div class="cd-num" id="cd-min">--</div>
+                    <div class="cd-label">daqiqa</div>
+                </div>
+                <div class="cd-box">
+                    <div class="cd-num" id="cd-sec">--</div>
+                    <div class="cd-label">soniya</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="venue animate from-left" id="venue">
+            <h2>Manzil:</h2>
+            <p>Quvasoy shahar<br>«Do'stlik» to'yxonasi, Alisher Navoiy ko'chasi, 157</p>
+            <a class="btn" href="https://yandex.uz/maps/-/CTbL48Ju" target="_blank" rel="noopener">Kartadan ko'rish</a>
+        </section>
+
+
+
+        <footer class="animate from-bottom">
+            <div class="script">Hurmat bilan Ashuraliyevlar oilasi!</div>
+            <div class="small">27.08.2026</div>
+            <div class="social">
+                <a href="https://t.me/inviteuio">
+                    inviteu.io
+                </a>
+            </div>
+        </footer>
+
+    </main>
+
+    <script src="script.js"></script>
+
 </body>
 
 </html>

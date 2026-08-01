@@ -1,49 +1,44 @@
-document.addEventListener('DOMContentLoaded', () => {
+function openInvite() {
+    let env = document.getElementById('envelopeEl');
+    env.classList.add('open');
+    setTimeout(function () {
+        document.getElementById('gate').classList.add('hidden');
+        document.getElementById('invite').classList.add('shown');
+        document.body.style.overflow = 'auto';
+    }, 1000);
+}
+document.body.style.overflow = 'hidden';
 
-    // 1. АНИМАЦИЯ ПОЯВЛЕНИЯ ЭЛЕМЕНТОВ (ФЭЙД-ИН С ЭФФЕКТОМ ПРИ СКРОЛЛЕ)
-    const fadeBlocks = document.querySelectorAll('.fade-in');
+/* countdown */
+let target = new Date('2026-08-27T07:00:00');
+function tick() {
+    let now = new Date();
+    let diff = target - now;
+    if (diff < 0) diff = 0;
+    let d = Math.floor(diff / 86400000);
+    let h = Math.floor(diff % 86400000 / 3600000);
+    let m = Math.floor(diff % 3600000 / 60000);
+    let s = Math.floor(diff % 60000 / 1000);
+    document.getElementById('cd-days').textContent = d;
+    document.getElementById('cd-hours').textContent = String(h).padStart(2, '0');
+    document.getElementById('cd-min').textContent = String(m).padStart(2, '0');
+    document.getElementById('cd-sec').textContent = String(s).padStart(2, '0');
+}
+tick();
+setInterval(tick, 1000);
 
-    const scrollObserver = new IntersectionObserver((entries, observer) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('visible');
-                observer.unobserve(entry.target); // Отключаем слежку после появления
-            }
-        });
-    }, {
-        threshold: 0.1, // Блок начнет появляться при пересечении экрана на 10%
-        rootMargin: "0px 0px -50px 0px"
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+
+        if (entry.isIntersecting) {
+            entry.target.classList.add("show");
+        }
+
     });
+}, {
+    threshold: 0.2
+});
 
-    fadeBlocks.forEach(block => {
-        scrollObserver.observe(block);
-    });
-
-    // 2. ОБРАБОТКА И СБОР ДАННЫХ АНКЕТЫ (RSVP FORM)
-    const rsvpForm = document.getElementById('wedding-rsvp-form');
-
-    if (rsvpForm) {
-        rsvpForm.addEventListener('submit', (event) => {
-            event.preventDefault();
-
-            // Собираем данные формы в объект
-            const formData = new FormData(rsvpForm);
-
-            const guestNames = formData.get('guest_names');
-            const attendance = formData.get('attendance') === 'yes' ? 'Придёт' : 'Не сможет прийти';
-
-            // Собираем все выбранные чекбоксы напитков
-            const selectedDrinks = [];
-            formData.getAll('drinks').forEach(drink => {
-                selectedDrinks.push(drink);
-            });
-            const drinksComment = formData.get('drinks_comment');
-
-            // Симуляция успешной отправки
-            console.log('Данные гостя:', { guestNames, attendance, selectedDrinks, drinksComment });
-
-            alert(`Спасибо, ${guestNames}! Ваша анкета успешно отправлена.`);
-            rsvpForm.reset();
-        });
-    }
+document.querySelectorAll(".animate").forEach((el) => {
+    observer.observe(el);
 });
